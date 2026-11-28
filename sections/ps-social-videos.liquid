@@ -32,28 +32,36 @@
               </blockquote>
             {% endif %}
 
-          {% elsif block.settings.platform == 'facebook' %}
 
-            {% if block.settings.video_url != blank %}
-              {% assign encoded_url = block.settings.video_url | url_encode %}
+{% elsif block.settings.platform == 'facebook' %}
 
-              <iframe
-                src="https://www.facebook.com/plugins/video.php?href={{ encoded_url }}&show_text=false"
-                width="100%"
-                height="550"
-                style="border:none;overflow:hidden"
-                scrolling="no"
-                frameborder="0"
-                allow="autoplay;clipboard-write;encrypted-media;picture-in-picture;web-share"
-                allowfullscreen="true"
-                loading="lazy"
-                title="{{ block.settings.title | escape }}">
-              </iframe>
-            {% endif %}
+  <div class="ps-facebook-promo">
+    <div class="ps-facebook-promo__icon">
+      ▶
+    </div>
 
-          {% endif %}
+    <h4>Catch Paper Street in Action!</h4>
 
-          {% if block.settings.video_url != blank %}
+    <p>
+      Check out our latest promotional video
+      and see what Paper Street Card Co.
+      is all about.
+    </p>
+
+    <a
+      href="{{ block.settings.video_url | escape }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="ps-facebook-promo__button">
+      Watch on Facebook &rarr;
+    </a>
+  </div>
+
+{% endif %}
+
+
+
+    {% if block.settings.video_url != blank and block.settings.platform != 'facebook' %}
             <a
               class="ps-social-videos__link"
               href="{{ block.settings.video_url | escape }}"
