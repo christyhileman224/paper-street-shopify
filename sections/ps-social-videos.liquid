@@ -3,78 +3,99 @@
   <div class="ps-social-videos__inner">
 
     <p class="ps-eyebrow">BEHIND THE SCENES</p>
+
     <h2>{{ section.settings.heading | escape }}</h2>
-    <p class="ps-social-videos__intro">
-      {{ section.settings.description | escape }}
-    </p>
+
+    {% if section.settings.description != blank %}
+      <p class="ps-social-videos__intro">
+        {{ section.settings.description | escape }}
+      </p>
+    {% endif %}
 
     <div class="ps-social-videos__grid">
 
       {% for block in section.blocks %}
-        <div class="ps-social-videos__card" {{ block.shopify_attributes }}>
+
+        <div
+          class="ps-social-videos__card"
+          {{ block.shopify_attributes }}
+        >
 
           <h3>{{ block.settings.title | escape }}</h3>
 
           {% if block.settings.platform == 'instagram' %}
 
-            {% assign reel_url = block.settings.video_url %}
-            {% assign reel_url = reel_url | replace: '/reels/', '/reel/' %}
+            {% if block.settings.video_url != blank %}
 
-            {% if reel_url != blank %}
+              {% assign reel_url = block.settings.video_url
+                | replace: '/reels/', '/reel/'
+              %}
+
               <blockquote
                 class="instagram-media"
                 data-instgrm-permalink="{{ reel_url | escape }}"
                 data-instgrm-version="14"
-                style="background:#fff;max-width:540px;width:100%;margin:0 auto;">
-                <a href="{{ reel_url | escape }}" target="_blank" rel="noopener noreferrer">
-                  Watch on Instagram
+                style="background:#fff;width:100%;max-width:540px;margin:0 auto;"
+              >
+                <a
+                  href="{{ reel_url | escape }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View on Instagram
                 </a>
               </blockquote>
+
+              <a
+                class="ps-social-videos__link"
+                href="{{ reel_url | escape }}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Watch on Instagram &rarr;
+              </a>
+
             {% endif %}
 
+          {% elsif block.settings.platform == 'facebook' %}
 
-{% elsif block.settings.platform == 'facebook' %}
+            <div class="ps-facebook-promo">
 
-  <div class="ps-facebook-promo">
-    <div class="ps-facebook-promo__icon">
-      ▶
-    </div>
+              <div class="ps-facebook-promo__icon">
+                &#9654;
+              </div>
 
-    <h4>Catch Paper Street in Action!</h4>
+              <h4>Catch Paper Street in Action!</h4>
 
-    <p>
-      Check out our latest promotional video
-      and see what Paper Street Card Co.
-      is all about.
-    </p>
+              <p>
+                Check out our promotional video and
+                see what Paper Street Card Co.
+                is all about.
+              </p>
 
-    <a
-      href="{{ block.settings.video_url | escape }}"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="ps-facebook-promo__button">
-      Watch on Facebook &rarr;
-    </a>
-  </div>
+              {% if block.settings.video_url != blank %}
 
-{% endif %}
+                <a
+                  href="{{ block.settings.video_url | escape }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ps-facebook-promo__button"
+                >
+                  Watch on Facebook &rarr;
+                </a>
 
+              {% endif %}
 
+            </div>
 
-    {% if block.settings.video_url != blank and block.settings.platform != 'facebook' %}
-            <a
-              class="ps-social-videos__link"
-              href="{{ block.settings.video_url | escape }}"
-              target="_blank"
-              rel="noopener noreferrer">
-              Watch on {{ block.settings.platform | capitalize }} &rarr;
-            </a>
           {% endif %}
 
         </div>
+
       {% endfor %}
 
     </div>
+
   </div>
 </section>
 
@@ -120,12 +141,6 @@
   font-size: 20px;
 }
 
-.ps-social-videos__card iframe {
-  display: block;
-  max-width: 100%;
-  min-height: 550px;
-}
-
 .ps-social-videos__link {
   display: inline-block;
   color: #ff2d62;
@@ -138,6 +153,67 @@
   text-decoration: underline;
 }
 
+/* Facebook promotional card */
+
+.ps-facebook-promo {
+  min-height: 420px;
+  padding: 40px 24px;
+  background: radial-gradient(
+    circle at center,
+    #25292c 0%,
+    #101315 75%
+  );
+  border: 1px solid #34393d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ps-facebook-promo__icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 2px solid #ff2d62;
+  border-radius: 50%;
+  color: #ff2d62;
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+.ps-facebook-promo h4 {
+  color: #f5f1e8;
+  font-size: 24px;
+  margin: 0 0 16px;
+}
+
+.ps-facebook-promo p {
+  color: #a9adb0;
+  line-height: 1.6;
+  max-width: 320px;
+  margin: 0 0 28px;
+}
+
+.ps-facebook-promo__button {
+  display: inline-block;
+  padding: 14px 24px;
+  background: #ff2d62;
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.ps-facebook-promo__button:hover {
+  background: #ff477e;
+}
+
+/* Mobile layout */
+
 @media (max-width: 760px) {
   .ps-social-videos__grid {
     grid-template-columns: 1fr;
@@ -145,6 +221,15 @@
 
   .ps-social-videos {
     padding: 40px 16px;
+  }
+
+  .ps-social-videos__card {
+    padding: 14px;
+  }
+
+  .ps-facebook-promo {
+    min-height: 340px;
+    padding: 30px 18px;
   }
 }
 </style>
@@ -184,8 +269,14 @@
           "id": "platform",
           "label": "Platform",
           "options": [
-            {"value": "instagram", "label": "Instagram"},
-            {"value": "facebook", "label": "Facebook"}
+            {
+              "value": "instagram",
+              "label": "Instagram"
+            },
+            {
+              "value": "facebook",
+              "label": "Facebook"
+            }
           ],
           "default": "instagram"
         },
@@ -201,10 +292,15 @@
     {
       "name": "PS Social Videos",
       "blocks": [
-        {"type": "video"},
-        {"type": "video"}
+        {
+          "type": "video"
+        },
+        {
+          "type": "video"
+        }
       ]
     }
   ]
 }
 {% endschema %}
+
